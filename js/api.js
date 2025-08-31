@@ -26,7 +26,18 @@ class API {
   }
 
   // Tüm coinler için api isteği atacak fonksiyon
-  getAllCoins() {}
+  async getAllCoins() {
+    // Api isteği at
+    const response = await fetch(
+      `${this.baseURL}/coins?limit=100`,
+      this.options
+    );
+
+    // Api'dan gelen verileri js'e uygun formata çevir
+    const data = await response.json();
+
+    return data.data.coins;
+  }
 }
 
 export default API;
